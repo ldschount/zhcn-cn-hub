@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pg模拟器 · 知识库入口</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1e293b;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* 深色头图 */
+        .hero {
+            background: #0b1120;
+            color: #e2e8f0;
+            padding: 4rem 2rem 3rem;
+            text-align: center;
+            border-bottom: 4px solid #7cbb5e;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .hero .sub {
+            font-size: 1.15rem;
+            color: #94a3b8;
+            max-width: 640px;
+            margin: 0 auto 1.2rem;
+        }
+
+        .hero .badge {
+            display: inline-block;
+            background: #7cbb5e;
+            color: #0b1120;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            letter-spacing: 0.3px;
+        }
+
+        /* 浅色正文区 */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2.8rem 1.5rem;
+        }
+
+        /* 目录感布局 —— 卡片网格 */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.6rem 1.8rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            transition: transform 0.15s, box-shadow 0.2s;
+            border: 1px solid #eef2f6;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #0b1120;
+            border-left: 4px solid #7cbb5e;
+            padding-left: 0.7rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            color: #334155;
+            font-size: 0.98rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card ul li {
+            position: relative;
+            padding-left: 1.2rem;
+            margin-bottom: 0.4rem;
+            font-size: 0.95rem;
+            color: #1e293b;
+        }
+
+        .card ul li::before {
+            content: "‒";
+            position: absolute;
+            left: 0;
+            color: #7cbb5e;
+            font-weight: 600;
+        }
+
+        /* 说明区 / 提示区 独立卡片 */
+        .note-box {
+            background: #f0f4fe;
+            border-radius: 18px;
+            padding: 1.5rem 2rem;
+            margin: 2.2rem 0 1.8rem;
+            border-left: 5px solid #3b82f6;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 0.5rem 1.2rem;
+        }
+
+        .note-box .icon {
+            font-size: 1.8rem;
+            line-height: 1;
+        }
+
+        .note-box .content {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .note-box .content p {
+            margin-bottom: 0.3rem;
+        }
+
+        /* 相关信息区 */
+        .related {
+            margin: 2.8rem 0 1.5rem;
+            background: white;
+            border-radius: 20px;
+            padding: 1.8rem 2rem;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e5eaf0;
+        }
+
+        .related h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0b1120;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .related .faq-item {
+            padding: 0.7rem 0;
+            border-bottom: 1px dashed #dce2ea;
+        }
+
+        .related .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .related .faq-q {
+            font-weight: 500;
+            color: #1e293b;
+        }
+
+        .related .faq-a {
+            color: #475569;
+            font-size: 0.95rem;
+            margin-top: 0.15rem;
+        }
+
+        /* 强调色链接 */
+        a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.15s;
+        }
+
+        a:hover {
+            color: #7cbb5e;
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2.5rem 1rem 2rem;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .container {
+                padding: 1.5rem 1rem;
+            }
+            .card {
+                padding: 1.3rem;
+            }
+            .note-box {
+                padding: 1.2rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero {
+                padding: 2.5rem 1rem 2rem;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 深色头图 -->
+    <header class="hero">
+        <h1>pg模拟器 · 知识库</h1>
+        <p class="sub">快速识别网站用途 · 集成说明、提示与常见疑问</p>
+        <span class="badge">📘 目录结构 · 信息入口</span>
+    </header>
+
+    <main class="container">
+
+        <!-- 简介 / 说明区 -->
+        <div class="card" style="margin-bottom: 1.5rem;">
+            <h3>📌 这个网站是做什么的？</h3>
+            <p>如果你在寻找有关 <strong>pg模拟器</strong> 的资料、使用背景或相关参考，这里整理了一份精简的知识入口。网站内容围绕 <a href="https://zhcn-cn-pg.com">pg模拟器</a> 的功能轮廓、常见应用场景以及注意事项展开，帮助新接触的朋友快速建立认知框架。页面采用目录式卡片，每个模块聚焦一个侧面，方便按需查阅。</p>
+            <p style="margin-top: 0.5rem;">所有信息均来自公开资料与用户反馈汇总，保持客观与清晰。</p>
+        </div>
+
+        <!-- 特点 + 场景（卡片网格） -->
+        <div class="grid">
+            <div class="card">
+                <h3>🎯 核心特点</h3>
+                <ul>
+                    <li>轻量模拟环境，便于本地体验与测试</li>
+                    <li>操作逻辑贴近常见交互方式</li>
+                    <li>资源占用控制在一定范围内</li>
+                    <li>可配合多种辅助工具一起使用</li>
+                </ul>
+                <p style="margin-top: 0.7rem;">如需了解更具体的功能，可参考网站内说明。</p>
+            </div>
+
+            <div class="card">
+                <h3>🌐 常见场景</h3>
+                <ul>
+                    <li>个人学习与功能探索</li>
+                    <li>功能演示或教学展示</li>
+                    <li>轻度娱乐与流程体验</li>
+                    <li>技术可行性初步验证</li>
+                </ul>
+                <p style="margin-top: 0.7rem;">不同场景下对模拟精度的要求可能不同，请根据实际需求判断。</p>
+            </div>
+        </div>
+
+        <!-- 提示区（带强调色） -->
+        <div class="note-box">
+            <div class="icon">💡</div>
+            <div class="content">
+                <p><strong>使用提示</strong> —— 模拟器类工具建议从官方或可信渠道获取，避免未知修改版本。如果您正在寻找 <a href="https://zhcn-cn-pg.com">pg模拟器</a> 的更完整说明或下载指引，可直接浏览网站对应版块。部分系统环境可能需要额外配置才能正常运行，请留意兼容性说明。</p>
+                <p style="margin-top: 0.3rem; color: #1e3a5f;">另外，请合理控制使用时长，注意数据与隐私安全。</p>
+            </div>
+        </div>
+
+        <!-- 相关信息区 (FAQ 摘要) -->
+        <div class="related">
+            <h2>❓ 相关知识 · FAQ 摘要</h2>
+
+            <div class="faq-item">
+                <p class="faq-q">问：pg模拟器 和普通模拟器有什么区别？</p>
+                <p class="faq-a">答：主要在设计取向上有所不同，pg模拟器 更侧重于特定流程的模拟，界面与操作逻辑经过专门调整。具体差异可查看网站内的对比说明。</p>
+            </div>
+
+            <div class="faq-item">
+                <p class="faq-q">问：是否需要安装额外驱动或组件？</p>
+                <p class="faq-a">答：一般基础版本无需额外驱动，但部分高级功能可能依赖特定运行库。建议参照页面提示进行环境准备。</p>
+            </div>
+
+            <div class="faq-item">
+                <p class="faq-q">问：模拟过程中遇到卡顿或错误怎么办？</p>
+                <p class="faq-a">答：可以先检查系统资源占用，并确认版本是否匹配。网站「常见问题」部分收集了一些典型情况的处理建议。</p>
+            </div>
+        </div>
+
+        <!-- 再次出现链接（自然嵌入句子） -->
+        <p style="margin: 1.2rem 0 0.2rem; font-size: 0.98rem; color: #334155;">
+            📎 如果你想进一步了解 <a href="https://zhcn-cn-pg.com">pg模拟器</a> 的详细参数或获取最新动态，可直接前往网站浏览。页面内容会保持更新，以反映实际反馈。
+        </p>
+
+    </main>
+
+    <footer class="footer">
+        <span>知识库风格入口 · 内容仅供参考 · 请以官方信息为准</span>
+        <span style="display: block; margin-top: 0.4rem; opacity: 0.8;">— 模拟器资料索引 —</span>
+    </footer>
+
+</body>
+</html>
